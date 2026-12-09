@@ -1,0 +1,6 @@
+== EVIDENCIA E2b · alumno=E004 · repo=Carlos-Belando/reservasalud · rama=main · commit=7069eac · hora=2026-12-09T15:32:22Z
+== QUÉ DEMUESTRA: Ruleset activo en el repositorio
+== ORDEN: gh api repos/Carlos-Belando/reservasalud/rulesets
+
+[{"id":29114020,"name":"Proteccion main","target":"branch","source_type":"Repository","source":"Carlos-Belando/reservasalud","enforcement":"active","node_id":"RRS_lACqUmVwb3NpdG9yec5Y0E6fzgG8PqQ","_links":{"self":{"href":"https://api.github.com/repos/Carlos-Belando/reservasalud/rulesets/29114020"},"html":{"href":"https://github.com/Carlos-Belando/reservasalud/rules/29114020"}},"created_at":"2026-12-09T16:09:06.512+01:00","updated_at":"2026-12-09T16:09:06.547+01:00"}]
+== CÓDIGO DE SALIDA: 0
