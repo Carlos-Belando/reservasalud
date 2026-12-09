@@ -1,0 +1,13 @@
+== EVIDENCIA E2 · alumno=E004 · repo=Carlos-Belando/reservasalud · rama=feat/e004-firma · commit=687403c · hora=2026-12-09T15:13:18Z
+== QUÉ DEMUESTRA: Dependabot configurado y PRs de seguridad/dependencias abiertos
+== ORDEN: gh pr list --state all
+
+8	chore(E004): firma de estudiante	feat/e004-firma	OPEN	2026-12-09T15:10:13Z
+7	chore(deps): bump fastapi from 0.165.0 to 0.165.2	dependabot/pip/fastapi-0.165.2	OPEN	2026-12-09T15:03:32Z
+6	chore(deps): bump python-multipart from 0.0.17 to 0.0.34	dependabot/pip/python-multipart-0.0.34	OPEN	2026-12-09T15:03:22Z
+5	chore(deps): bump sqlalchemy from 2.1.9 to 2.1.10	dependabot/pip/sqlalchemy-2.1.10	OPEN	2026-12-09T15:03:13Z
+4	chore(deps): bump uvicorn from 0.54.0 to 0.55.0	dependabot/pip/uvicorn-0.55.0	OPEN	2026-12-09T15:03:01Z
+3	chore(deps-dev): bump httpx2 from 2.16.2 to 2.18.0	dependabot/pip/httpx2-2.18.0	OPEN	2026-12-09T15:02:52Z
+2	chore: activar plantilla de PR y configurar Dependabot	chore/plantilla-pr-dependabot	MERGED	2026-12-09T15:00:53Z
+
+== CÓDIGO DE SALIDA: 0
