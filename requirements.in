@@ -1,7 +1,7 @@
 # Dependencias DIRECTAS de citas-api (las que elegimos nosotros).
 # El archivo requirements.txt se genera a partir de este con:
 #   pip-compile --strip-extras requirements.in
-fastapi==0.165.0
+fastapi==0.165.2
 uvicorn==0.54.0
 sqlalchemy==2.1.9
 psycopg[binary]==3.3.9
