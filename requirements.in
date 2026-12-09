@@ -2,7 +2,7 @@
 # El archivo requirements.txt se genera a partir de este con:
 #   pip-compile --strip-extras requirements.in
 fastapi==0.165.0
-uvicorn==0.54.0
+uvicorn==0.55.0
 sqlalchemy==2.1.9
 psycopg[binary]==3.3.9
 pydantic==2.14.4
