@@ -1,0 +1,42 @@
+== EVIDENCIA E10 · alumno=E004 · repo=Carlos-Belando/reservasalud · rama=refactor/arquitectura-hexagonal · commit=99c5105 · hora=2026-12-14T13:36:59Z
+== QUÉ DEMUESTRA: Suite unitaria aislada con dobles de prueba en memoria
+== ORDEN: pytest -m not caracterizacion --cov=citas_api --cov-report=term-missing -v
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/cbelando/reservasalud/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/cbelando/reservasalud
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0, platformdirs-4.14.10, anyio-4.16.0
+collecting ... collected 22 items / 19 deselected / 3 selected
+
+tests/unit/test_citas_unitario.py::test_dominio_validaciones_telefono_y_fecha PASSED [ 33%]
+tests/unit/test_citas_unitario.py::test_casos_uso_reserva_solapamiento_y_agotamiento PASSED [ 66%]
+tests/unit/test_citas_unitario.py::test_casos_uso_cancelar_historial_y_api_inyectada PASSED [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name                                            Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------------------
+src/citas_api/__init__.py                           0      0   100%
+src/citas_api/adaptadores/__init__.py               0      0   100%
+src/citas_api/adaptadores/notificador_smtp.py      18     12    33%   8-9, 12-21
+src/citas_api/adaptadores/reloj_sistema.py          4      1    75%   6
+src/citas_api/adaptadores/repositorio_pg.py        44     30    32%   26-31, 34-41, 47-52, 55-63, 66-74, 77-88, 91-92, 95-105
+src/citas_api/api/__init__.py                       0      0   100%
+src/citas_api/api/rutas.py                         43      6    86%   37-38, 46-48, 52
+src/citas_api/aplicacion/__init__.py                0      0   100%
+src/citas_api/aplicacion/casos_uso.py              44      4    91%   15, 18, 41, 43
+src/citas_api/aplicacion/puertos.py                 6      0   100%
+src/citas_api/dominio/__init__.py                   0      0   100%
+src/citas_api/dominio/agenda.py                     9      0   100%
+src/citas_api/dominio/excepciones.py                4      0   100%
+src/citas_api/dominio/modelos.py                   47      4    91%   44-45, 47, 53
+src/citas_api/main.py                               2      2     0%   1-3
+-----------------------------------------------------------------------------
+TOTAL                                             221     59    73%
+======================= 3 passed, 19 deselected in 1.37s =======================
+
+== CÓDIGO DE SALIDA: 0

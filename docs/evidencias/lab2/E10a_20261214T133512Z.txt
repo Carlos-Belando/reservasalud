@@ -1,0 +1,18 @@
+== EVIDENCIA E10a · alumno=E004 · repo=Carlos-Belando/reservasalud · rama=refactor/arquitectura-hexagonal · commit=99c5105 · hora=2026-12-14T13:35:12Z
+== QUÉ DEMUESTRA: Comparativa de tiempos entre suite de caracterizacion y unitaria
+== ORDEN: bash scripts/medir_suites.sh
+
+19 passed, 3 deselected in 2.94s
+19 passed, 3 deselected in 2.79s
+19 passed, 3 deselected in 2.80s
+19 passed, 3 deselected in 2.84s
+19 passed, 3 deselected in 3.23s
+3 passed, 19 deselected in 0.59s
+3 passed, 19 deselected in 0.54s
+3 passed, 19 deselected in 0.62s
+3 passed, 19 deselected in 0.65s
+3 passed, 19 deselected in 0.58s
+car 19 pruebas · media 2.394 s · 126.0 ms/prueba
+uni 3 pruebas · media 0.063 s · 20.9 ms/prueba
+
+== CÓDIGO DE SALIDA: 0

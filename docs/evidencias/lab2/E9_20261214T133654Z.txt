@@ -1,0 +1,62 @@
+== EVIDENCIA E9 · alumno=E004 · repo=Carlos-Belando/reservasalud · rama=refactor/arquitectura-hexagonal · commit=99c5105 · hora=2026-12-14T13:36:54Z
+== QUÉ DEMUESTRA: Suite completa con cobertura y verificacion de arquitectura hexagonal
+== ORDEN: bash -c pytest --cov=citas_api --cov-report=term-missing -v && grep -rnE 'fastapi|sqlalchemy|smtplib' src/citas_api/dominio src/citas_api/aplicacion || echo 'Capas dominio y aplicacion 100% puras'
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/cbelando/reservasalud/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/cbelando/reservasalud
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0, platformdirs-4.14.10, anyio-4.16.0
+collecting ... collected 22 items
+
+tests/caracterizacion/test_citas_caracterizacion.py::test_reservar_cardiologia_dura_45_minutos PASSED [  4%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_reservar_asigna_siguiente_profesional_si_primero_ocupado PASSED [  9%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_reservar_devuelve_409_si_no_quedan_profesionales_libres PASSED [ 13%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_limites_horario_consulta[7-45-422] PASSED [ 18%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_limites_horario_consulta[8-0-201] PASSED [ 22%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_limites_horario_consulta[19-30-201] PASSED [ 27%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_limites_horario_consulta[19-45-422] PASSED [ 31%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_particiones_invalidas_reserva[especialidad-traumatologia-Especialidad desconocida] PASSED [ 36%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_particiones_invalidas_reserva[paciente--Faltan datos del paciente] PASSED [ 40%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_particiones_invalidas_reserva[telefono-12345-Tel\xe9fono no v\xe1lido] PASSED [ 45%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_particiones_invalidas_reserva[inicio-no-es-fecha-Fecha no v\xe1lida] PASSED [ 50%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_rechaza_fin_de_semana_y_minutos_no_multiplos_de_15 PASSED [ 54%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_rechaza_cita_en_el_pasado PASSED [ 59%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_cancelar_cita_activa_con_mas_de_24h_envia_sms PASSED [ 63%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_cancelar_errores_404_y_409_ya_cancelada PASSED [ 68%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_historial_normaliza_espacios_en_telefono PASSED [ 72%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_historial_bloquea_inyeccion_sql PASSED [ 77%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_no_solapa_citas_del_mismo_profesional PASSED [ 81%]
+tests/caracterizacion/test_ejemplo_reservar.py::test_reservar_dermatologia_asigna_primer_profesional_y_envia_sms PASSED [ 86%]
+tests/unit/test_citas_unitario.py::test_dominio_validaciones_telefono_y_fecha PASSED [ 90%]
+tests/unit/test_citas_unitario.py::test_casos_uso_reserva_solapamiento_y_agotamiento PASSED [ 95%]
+tests/unit/test_citas_unitario.py::test_casos_uso_cancelar_historial_y_api_inyectada PASSED [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name                                            Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------------------
+src/citas_api/__init__.py                           0      0   100%
+src/citas_api/adaptadores/__init__.py               0      0   100%
+src/citas_api/adaptadores/notificador_smtp.py      18      0   100%
+src/citas_api/adaptadores/reloj_sistema.py          4      0   100%
+src/citas_api/adaptadores/repositorio_pg.py        44      2    95%   40-41
+src/citas_api/api/__init__.py                       0      0   100%
+src/citas_api/api/rutas.py                         43      0   100%
+src/citas_api/aplicacion/__init__.py                0      0   100%
+src/citas_api/aplicacion/casos_uso.py              44      2    95%   41, 43
+src/citas_api/aplicacion/puertos.py                 6      0   100%
+src/citas_api/dominio/__init__.py                   0      0   100%
+src/citas_api/dominio/agenda.py                     9      0   100%
+src/citas_api/dominio/excepciones.py                4      0   100%
+src/citas_api/dominio/modelos.py                   47      0   100%
+src/citas_api/main.py                               2      0   100%
+-----------------------------------------------------------------------------
+TOTAL                                             221      4    98%
+============================== 22 passed in 4.31s ==============================
+Capas dominio y aplicacion 100% puras
+
+== CÓDIGO DE SALIDA: 0
