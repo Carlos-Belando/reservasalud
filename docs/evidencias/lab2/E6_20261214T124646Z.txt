@@ -1,0 +1,34 @@
+== EVIDENCIA E6 · alumno=E004 · repo=Carlos-Belando/reservasalud · rama=test/caracterizacion-y-sqli · commit=3bd71c2 · hora=2026-12-14T12:46:46Z
+== QUÉ DEMUESTRA: Suite de caracterización pasando sobre v0.9
+== ORDEN: pytest -v
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/cbelando/reservasalud/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/cbelando/reservasalud
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0, platformdirs-4.14.10, anyio-4.16.0
+collecting ... collected 17 items
+
+tests/caracterizacion/test_citas_caracterizacion.py::test_reservar_cardiologia_dura_45_minutos PASSED [  5%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_reservar_asigna_siguiente_profesional_si_primero_ocupado PASSED [ 11%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_reservar_devuelve_409_si_no_quedan_profesionales_libres PASSED [ 17%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_limites_horario_consulta[7-45-422] PASSED [ 23%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_limites_horario_consulta[8-0-201] PASSED [ 29%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_limites_horario_consulta[19-30-201] PASSED [ 35%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_limites_horario_consulta[19-45-422] PASSED [ 41%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_particiones_invalidas_reserva[especialidad-traumatologia-Especialidad desconocida] PASSED [ 47%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_particiones_invalidas_reserva[paciente--Faltan datos del paciente] PASSED [ 52%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_particiones_invalidas_reserva[telefono-12345-Tel\xe9fono no v\xe1lido] PASSED [ 58%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_particiones_invalidas_reserva[inicio-no-es-fecha-Fecha no v\xe1lida] PASSED [ 64%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_rechaza_fin_de_semana_y_minutos_no_multiplos_de_15 PASSED [ 70%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_rechaza_cita_en_el_pasado PASSED [ 76%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_cancelar_cita_activa_con_mas_de_24h_envia_sms PASSED [ 82%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_cancelar_errores_404_y_409_ya_cancelada PASSED [ 88%]
+tests/caracterizacion/test_citas_caracterizacion.py::test_historial_normaliza_espacios_en_telefono PASSED [ 94%]
+tests/caracterizacion/test_ejemplo_reservar.py::test_reservar_dermatologia_asigna_primer_profesional_y_envia_sms PASSED [100%]
+
+============================= 17 passed in 14.74s ==============================
+
+== CÓDIGO DE SALIDA: 0
