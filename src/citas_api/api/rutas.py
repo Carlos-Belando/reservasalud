@@ -1,5 +1,6 @@
 from fastapi import FastAPI, HTTPException, Response
 from pydantic import BaseModel
+
 from citas_api.adaptadores.notificador_smtp import NotificadorSMTP
 from citas_api.adaptadores.reloj_sistema import RelojSistema
 from citas_api.adaptadores.repositorio_pg import RepositorioCitasPostgres
@@ -13,6 +14,7 @@ class SolicitudCita(BaseModel):
     telefono: str
     especialidad: str
     inicio: str
+
 
 def crear_app(casos_uso: CasosUsoCitas | None = None) -> FastAPI:
     app = FastAPI(title="ReservaSalud · citas-api", version="1.0.0")

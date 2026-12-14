@@ -1,6 +1,7 @@
-from citas_api.dominio.agenda import Franja, solapa
 from datetime import datetime
-from citas_api.dominio.modelos import Cita, PROFESIONALES_INICIALES, Profesional
+
+from citas_api.dominio.agenda import Franja, solapa
+from citas_api.dominio.modelos import PROFESIONALES_INICIALES, Cita, Profesional
 
 
 class RelojFijo:
@@ -18,6 +19,7 @@ class NotificadorMemoria:
     def enviar(self, telefono: str, asunto: str, cuerpo: str) -> None:
         self.enviados.append({"telefono": telefono, "asunto": asunto, "cuerpo": cuerpo})
 
+
 class RepositorioMemoria:
     def __init__(self) -> None:
         self._profesionales = [
@@ -31,12 +33,33 @@ class RepositorioMemoria:
 
     def esta_ocupado(self, profesional_id: int, inicio: datetime, fin: datetime) -> bool:
         return any(
-            c.estado == "activa" and solapa(Franja(c.profesional_id, c.inicio, c.fin), Franja(profesional_id, inicio, fin))
+            c.estado == "activa"
+            and solapa(
+                Franja(c.profesional_id, c.inicio, c.fin), Franja(profesional_id, inicio, fin)
+            )
             for c in self._citas
         )
 
-    def crear_cita(self, profesional: Profesional, paciente: str, telefono: str, especialidad: str, inicio: datetime, fin: datetime) -> Cita:
-        cita = Cita(len(self._citas) + 1, profesional.id, profesional.nombre, paciente, telefono, especialidad, inicio, fin, "activa")
+    def crear_cita(
+        self,
+        profesional: Profesional,
+        paciente: str,
+        telefono: str,
+        especialidad: str,
+        inicio: datetime,
+        fin: datetime,
+    ) -> Cita:
+        cita = Cita(
+            len(self._citas) + 1,
+            profesional.id,
+            profesional.nombre,
+            paciente,
+            telefono,
+            especialidad,
+            inicio,
+            fin,
+            "activa",
+        )
         self._citas.append(cita)
         return cita
 
@@ -46,7 +69,17 @@ class RepositorioMemoria:
     def marcar_cancelada(self, cita_id: int) -> None:
         for i, c in enumerate(self._citas):
             if c.id == cita_id:
-                self._citas[i] = Cita(c.id, c.profesional_id, c.profesional, c.paciente, c.telefono, c.especialidad, c.inicio, c.fin, "cancelada")
+                self._citas[i] = Cita(
+                    c.id,
+                    c.profesional_id,
+                    c.profesional,
+                    c.paciente,
+                    c.telefono,
+                    c.especialidad,
+                    c.inicio,
+                    c.fin,
+                    "cancelada",
+                )
 
     def historial_por_telefono(self, telefono: str) -> list[Cita]:
         return [c for c in self._citas if c.telefono == telefono]

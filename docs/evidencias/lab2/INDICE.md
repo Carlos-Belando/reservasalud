@@ -16,3 +16,7 @@
 | E10a | Comparativa de tiempos entre suite de caracterizacion y unitaria | [E10a_20261214T133512Z.txt](E10a_20261214T133512Z.txt) | `99c5105` |  |
 | E9 | Suite completa con cobertura y verificacion de arquitectura hexagonal | [E9_20261214T133654Z.txt](E9_20261214T133654Z.txt) | `99c5105` |  |
 | E10 | Suite unitaria aislada con dobles de prueba en memoria | [E10_20261214T133659Z.txt](E10_20261214T133659Z.txt) | `99c5105` |  |
+| E11 | Contratos de arquitectura hexagonales (lint-imports) y estilo (ruff) | [E11_20261214T134723Z.txt](E11_20261214T134723Z.txt) | `e49a11c` |  |
+| E12 | Quality gate G0 local: pre-commit run --all-files | [E12_20261214T134723Z.txt](E12_20261214T134723Z.txt) | `e49a11c` |  |
+| E11 | Contratos de arquitectura hexagonales (lint-imports) y estilo (ruff) | [E11_20261214T134814Z.txt](E11_20261214T134814Z.txt) | `e49a11c` |  |
+| E12 | Quality gate G0 local: pre-commit run --all-files | [E12_20261214T134815Z.txt](E12_20261214T134815Z.txt) | `e49a11c` |  |

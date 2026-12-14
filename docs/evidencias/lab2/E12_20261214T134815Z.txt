@@ -1,0 +1,28 @@
+== EVIDENCIA E12 · alumno=E004 · repo=Carlos-Belando/reservasalud · rama=ci/quality-gates-y-cierre · commit=e49a11c · hora=2026-12-14T13:48:15Z
+== QUÉ DEMUESTRA: Quality gate G0 local: pre-commit run --all-files
+== ORDEN: pre-commit run --all-files
+
+[INFO] Initializing environment for https://github.com/pre-commit/pre-commit-hooks.
+[INFO] Initializing environment for https://github.com/astral-sh/ruff-pre-commit.
+[INFO] Initializing environment for https://github.com/gitleaks/gitleaks.
+[INFO] Installing environment for https://github.com/pre-commit/pre-commit-hooks.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+[INFO] Installing environment for https://github.com/astral-sh/ruff-pre-commit.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+[INFO] Installing environment for https://github.com/gitleaks/gitleaks.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+trim trailing whitespace.................................................Passed
+fix end of files.........................................................Passed
+check yaml...............................................................Passed
+check toml...............................................................Passed
+check for merge conflicts................................................Passed
+check for added large files..............................................Passed
+ruff check...............................................................Passed
+ruff format..............................................................Passed
+Detect hardcoded secrets.................................................Passed
+Contratos de arquitectura (import-linter)................................Passed
+
+== CÓDIGO DE SALIDA: 0

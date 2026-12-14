@@ -1,0 +1,30 @@
+== EVIDENCIA E11 · alumno=E004 · repo=Carlos-Belando/reservasalud · rama=ci/quality-gates-y-cierre · commit=e49a11c · hora=2026-12-14T13:48:14Z
+== QUÉ DEMUESTRA: Contratos de arquitectura hexagonales (lint-imports) y estilo (ruff)
+== ORDEN: bash -c ruff check . && ruff format --check . && lint-imports
+
+All checks passed!
+33 files already formatted
+
+╔══╗─────────▶╔╗ ╔╗      ╔╗◀───┐
+╚╣╠╝◀─────┐  ╔╝╚╗║║────▶╔╝╚╗   │
+ ║║   ╔══╦══╦╩╗╔╝║║  ╔╦═╩╗╔╝╔═╦══╗
+ ║║╔══╣╔╗║╔╗║╔╣║ ║║ ╔╬╣╔╗║║ ║│║╔═╝
+╔╣╠╣║║║╚╝║╚╝║║║╚╗║╚═╝║║║║║╚╗║═╣║
+╚══╩╩╩╣╔═╩══╩╝╚═╝╚═══╩╩╝╚╩═╩╩═╩╝
+  └──▶║║                    ▲ 
+      ╚╝────────────────────┘
+
+
+---------
+Contracts
+---------
+
+Analyzed 15 files, 13 dependencies.
+-----------------------------------
+
+Dominio puro sin dependencias de otras capas KEPT
+Aplicacion aislada de adaptadores y API KEPT
+
+Contracts: 2 kept, 0 broken.
+
+== CÓDIGO DE SALIDA: 0
