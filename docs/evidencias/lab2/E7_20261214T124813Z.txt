@@ -1,0 +1,22 @@
+== EVIDENCIA E7 · alumno=E004 · repo=Carlos-Belando/reservasalud · rama=test/caracterizacion-y-sqli · commit=3bd71c2 · hora=2026-12-14T12:48:13Z
+== QUÉ DEMUESTRA: Arreglo de inyección SQL en historial con consulta parametrizada
+== ORDEN: git diff src/citas_api/servicio_citas.py
+
+diff --git a/src/citas_api/servicio_citas.py b/src/citas_api/servicio_citas.py
+index c5cc178..9b81438 100644
+--- a/src/citas_api/servicio_citas.py
++++ b/src/citas_api/servicio_citas.py
+@@ -179,8 +179,9 @@ class ServicioCitas:
+             filas = conn.execute(
+                 text(
+                     "SELECT id, profesional_id, especialidad, inicio, fin, estado FROM citas"
+-                    f" WHERE telefono = '{tel}' ORDER BY inicio"
+-                )
++                    " WHERE telefono = :tel ORDER BY inicio"
++                ),
++                {"tel": tel},
+             ).all()
+             resultado = []
+             for f in filas:
+
+== CÓDIGO DE SALIDA: 0
