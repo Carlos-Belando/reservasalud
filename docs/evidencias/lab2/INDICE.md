@@ -11,3 +11,8 @@
 | E6 | Suite de caracterización pasando sobre v0.9 | [E6_20261214T124646Z.txt](E6_20261214T124646Z.txt) | `3bd71c2` |  |
 | E7 | Arreglo de inyección SQL en historial con consulta parametrizada | [E7_20261214T124813Z.txt](E7_20261214T124813Z.txt) | `3bd71c2` |  |
 | E8 | Prueba y arreglo del bug de solapamiento de citas | [E8_20261214T131809Z.txt](E8_20261214T131809Z.txt) | `0c8f614` |  |
+| E9 | Suite completa con cobertura y verificacion de arquitectura hexagonal | [E9_20261214T133505Z.txt](E9_20261214T133505Z.txt) | `99c5105` |  |
+| E10 | Suite unitaria aislada con dobles de prueba en memoria | [E10_20261214T133511Z.txt](E10_20261214T133511Z.txt) | `99c5105` |  |
+| E10a | Comparativa de tiempos entre suite de caracterizacion y unitaria | [E10a_20261214T133512Z.txt](E10a_20261214T133512Z.txt) | `99c5105` |  |
+| E9 | Suite completa con cobertura y verificacion de arquitectura hexagonal | [E9_20261214T133654Z.txt](E9_20261214T133654Z.txt) | `99c5105` |  |
+| E10 | Suite unitaria aislada con dobles de prueba en memoria | [E10_20261214T133659Z.txt](E10_20261214T133659Z.txt) | `99c5105` |  |
