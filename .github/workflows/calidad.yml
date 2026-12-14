@@ -62,6 +62,8 @@ jobs:
         run: lint-imports
 
       - name: Pruebas con cobertura
+        env:
+          DATABASE_URL: postgresql+psycopg://reservasalud:reservasalud@127.0.0.1:15432/reservasalud
         run: pytest --cov=src --cov-branch --cov-report=xml --cov-report=term
 
       - name: Guardar el informe de cobertura para G2

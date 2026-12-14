@@ -26,10 +26,9 @@ CREATE TABLE IF NOT EXISTS citas (
 
 class RepositorioCitasPostgres:
     def __init__(self, db_url: str | None = None) -> None:
-        url = db_url or os.environ.get(
-            "DATABASE_URL",
-            "postgresql+psycopg://reservasalud:reservasalud@127.0.0.1:15432/reservasalud",
-        )
+        url = db_url or os.environ.get("DATABASE_URL")
+        if not url:
+            raise RuntimeError("Falta la variable de entorno DATABASE_URL")
         self._engine = create_engine(url, pool_pre_ping=True)
         self._inicializar()
 
