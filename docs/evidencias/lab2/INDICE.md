@@ -10,3 +10,4 @@
 | E5 | Hotspots y bus factor del historial; V(G) con Ruff | [E5_20261209T155336Z.txt](E5_20261209T155336Z.txt) | `490adf2` |  |
 | E6 | Suite de caracterización pasando sobre v0.9 | [E6_20261214T124646Z.txt](E6_20261214T124646Z.txt) | `3bd71c2` |  |
 | E7 | Arreglo de inyección SQL en historial con consulta parametrizada | [E7_20261214T124813Z.txt](E7_20261214T124813Z.txt) | `3bd71c2` |  |
+| E8 | Prueba y arreglo del bug de solapamiento de citas | [E8_20261214T131809Z.txt](E8_20261214T131809Z.txt) | `0c8f614` |  |
