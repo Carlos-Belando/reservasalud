@@ -26,3 +26,18 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.importlinter]
+root_package = "citas_api"
+
+[[tool.importlinter.contracts]]
+name = "Dominio puro sin dependencias de otras capas"
+type = "forbidden"
+source_modules = ["citas_api.dominio"]
+forbidden_modules = ["citas_api.aplicacion", "citas_api.adaptadores", "citas_api.api"]
+
+[[tool.importlinter.contracts]]
+name = "Aplicacion aislada de adaptadores y API"
+type = "forbidden"
+source_modules = ["citas_api.aplicacion"]
+forbidden_modules = ["citas_api.adaptadores", "citas_api.api"]

@@ -1,7 +1,9 @@
-from datetime import datetime
 import os
+from datetime import datetime
+
 from sqlalchemy import create_engine, text
-from citas_api.dominio.modelos import Cita, PROFESIONALES_INICIALES, Profesional
+
+from citas_api.dominio.modelos import PROFESIONALES_INICIALES, Cita, Profesional
 
 ESQUEMA_SQL = """
 CREATE TABLE IF NOT EXISTS profesionales (
@@ -20,6 +22,7 @@ CREATE TABLE IF NOT EXISTS citas (
     estado TEXT NOT NULL DEFAULT 'activa'
 );
 """
+
 
 class RepositorioCitasPostgres:
     def __init__(self, db_url: str | None = None) -> None:
@@ -46,7 +49,10 @@ class RepositorioCitasPostgres:
     def profesionales_por_especialidad(self, especialidad: str) -> list[Profesional]:
         with self._engine.begin() as conn:
             filas = conn.execute(
-                text("SELECT id, nombre, especialidad FROM profesionales WHERE especialidad = :e ORDER BY id"),
+                text(
+                    "SELECT id, nombre, especialidad FROM profesionales"
+                    " WHERE especialidad = :e ORDER BY id"
+                ),
                 {"e": especialidad},
             ).fetchall()
         return [Profesional(f.id, f.nombre, f.especialidad) for f in filas]
@@ -62,16 +68,42 @@ class RepositorioCitasPostgres:
             ).scalar()
         return (ocupado or 0) > 0
 
-    def crear_cita(self, profesional: Profesional, paciente: str, telefono: str, especialidad: str, inicio: datetime, fin: datetime) -> Cita:
+    def crear_cita(
+        self,
+        profesional: Profesional,
+        paciente: str,
+        telefono: str,
+        especialidad: str,
+        inicio: datetime,
+        fin: datetime,
+    ) -> Cita:
         with self._engine.begin() as conn:
             cid = conn.execute(
                 text(
-                    "INSERT INTO citas (profesional_id, paciente, telefono, especialidad, inicio, fin)"
+                    "INSERT INTO citas (profesional_id, paciente, telefono,"
+                    " especialidad, inicio, fin)"
                     " VALUES (:p, :pac, :tel, :esp, :ini, :fin) RETURNING id"
                 ),
-                {"p": profesional.id, "pac": paciente, "tel": telefono, "esp": especialidad, "ini": inicio, "fin": fin},
+                {
+                    "p": profesional.id,
+                    "pac": paciente,
+                    "tel": telefono,
+                    "esp": especialidad,
+                    "ini": inicio,
+                    "fin": fin,
+                },
             ).scalar()
-        return Cita(cid, profesional.id, profesional.nombre, paciente, telefono, especialidad, inicio, fin, "activa")
+        return Cita(
+            cid,
+            profesional.id,
+            profesional.nombre,
+            paciente,
+            telefono,
+            especialidad,
+            inicio,
+            fin,
+            "activa",
+        )
 
     def obtener_cita(self, cita_id: int) -> Cita | None:
         with self._engine.begin() as conn:
@@ -89,7 +121,9 @@ class RepositorioCitasPostgres:
 
     def marcar_cancelada(self, cita_id: int) -> None:
         with self._engine.begin() as conn:
-            conn.execute(text("UPDATE citas SET estado = 'cancelada' WHERE id = :id"), {"id": cita_id})
+            conn.execute(
+                text("UPDATE citas SET estado = 'cancelada' WHERE id = :id"), {"id": cita_id}
+            )
 
     def historial_por_telefono(self, telefono: str) -> list[Cita]:
         with self._engine.begin() as conn:

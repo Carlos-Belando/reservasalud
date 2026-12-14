@@ -9,7 +9,9 @@ from tests.caracterizacion.conftest import dia_laborable, solicitud
 
 def test_reservar_cardiologia_dura_45_minutos(cliente):
     inicio = dia_laborable(hora=11)
-    r = cliente.post("/citas", json=solicitud(especialidad="cardiologia", inicio=inicio.isoformat()))
+    r = cliente.post(
+        "/citas", json=solicitud(especialidad="cardiologia", inicio=inicio.isoformat())
+    )
     assert r.status_code == 201
     assert r.json()["profesional"] == "Dra. Lucía Ferrer"
     assert r.json()["fin"] == inicio.replace(minute=45).isoformat()
@@ -48,8 +50,8 @@ def test_reservar_devuelve_409_si_no_quedan_profesionales_libres(cliente):
 @pytest.mark.parametrize(
     "hora,minuto,codigo_esperado",
     [
-        (7, 45, 422),   # BVA: justo antes de apertura (08:00)
-        (8, 0, 201),    # BVA: límite inferior válido (08:00)
+        (7, 45, 422),  # BVA: justo antes de apertura (08:00)
+        (8, 0, 201),  # BVA: límite inferior válido (08:00)
         (19, 30, 201),  # BVA: límite superior válido (19:30)
         (19, 45, 422),  # BVA: justo después del cierre (19:30)
     ],
@@ -88,7 +90,9 @@ def test_rechaza_fin_de_semana_y_minutos_no_multiplos_de_15(cliente):
 
 
 def test_rechaza_cita_en_el_pasado(cliente):
-    pasado = (datetime.now() - timedelta(days=1)).replace(hour=10, minute=0, second=0, microsecond=0)
+    pasado = (datetime.now() - timedelta(days=1)).replace(
+        hour=10, minute=0, second=0, microsecond=0
+    )
     while pasado.weekday() >= 5:
         pasado -= timedelta(days=1)
     r = cliente.post("/citas", json=solicitud(inicio=pasado.isoformat()))
@@ -148,7 +152,9 @@ def test_no_solapa_citas_del_mismo_profesional(cliente):
     r1 = cliente.post("/citas", json=solicitud(inicio=inicio1.isoformat()))
     r2 = cliente.post(
         "/citas",
-        json=solicitud(paciente="Paciente Solapado", telefono="600444555", inicio=inicio2.isoformat()),
+        json=solicitud(
+            paciente="Paciente Solapado", telefono="600444555", inicio=inicio2.isoformat()
+        ),
     )
 
     assert r1.status_code == 201

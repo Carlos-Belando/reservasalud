@@ -1,0 +1,6 @@
+rules:
+  - id: evitar-sql-formateado
+    languages: [python]
+    message: "No construyas sentencias SQL con f-strings; usa parametros vinculados (:param)."
+    severity: ERROR
+    pattern: text(f"...")

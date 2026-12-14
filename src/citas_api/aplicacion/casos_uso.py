@@ -1,10 +1,20 @@
 from datetime import timedelta
+
 from citas_api.aplicacion.puertos import NotificadorSMS, Reloj, RepositorioCitas
 from citas_api.dominio.excepciones import ErrorConflicto, ErrorNoEncontrado, ErrorValidacion
-from citas_api.dominio.modelos import DURACIONES, calcular_fin, normalizar_telefono, validar_fecha_cita, validar_telefono
+from citas_api.dominio.modelos import (
+    DURACIONES,
+    calcular_fin,
+    normalizar_telefono,
+    validar_fecha_cita,
+    validar_telefono,
+)
+
 
 class CasosUsoCitas:
-    def __init__(self, repositorio: RepositorioCitas, notificador: NotificadorSMS, reloj: Reloj) -> None:
+    def __init__(
+        self, repositorio: RepositorioCitas, notificador: NotificadorSMS, reloj: Reloj
+    ) -> None:
         self._repo = repositorio
         self._notificador = notificador
         self._reloj = reloj
@@ -21,8 +31,19 @@ class CasosUsoCitas:
         fin = calcular_fin(esp, inicio)
         elegido = self._buscar_libre(esp, inicio, fin)
         cita = self._repo.crear_cita(elegido, paciente, tel, esp, inicio, fin)
-        self._notificador.enviar(tel, "Cita confirmada", f"ReservaSalud: cita de {esp} el {inicio:%d/%m/%Y} a las {inicio:%H:%M} con {elegido.nombre}. Ref. {cita.id}")
-        return {"id": cita.id, "profesional": cita.profesional, "especialidad": cita.especialidad, "inicio": cita.inicio.isoformat(), "fin": cita.fin.isoformat()}
+        self._notificador.enviar(
+            tel,
+            "Cita confirmada",
+            f"ReservaSalud: cita de {esp} el {inicio:%d/%m/%Y} a las {inicio:%H:%M}"
+            f" con {elegido.nombre}. Ref. {cita.id}",
+        )
+        return {
+            "id": cita.id,
+            "profesional": cita.profesional,
+            "especialidad": cita.especialidad,
+            "inicio": cita.inicio.isoformat(),
+            "fin": cita.fin.isoformat(),
+        }
 
     def _buscar_libre(self, esp: str, inicio, fin):
         for p in self._repo.profesionales_por_especialidad(esp):
@@ -42,8 +63,23 @@ class CasosUsoCitas:
         if cita.inicio - ahora < timedelta(hours=24):
             raise ErrorConflicto("Solo se puede cancelar con 24 horas de antelación")
         self._repo.marcar_cancelada(cita_id)
-        self._notificador.enviar(cita.telefono, "Cita cancelada", f"ReservaSalud: se ha cancelado su cita de {cita.especialidad} del {cita.inicio:%d/%m/%Y} a las {cita.inicio:%H:%M}. Ref. {cita_id}")
+        self._notificador.enviar(
+            cita.telefono,
+            "Cita cancelada",
+            f"ReservaSalud: se ha cancelado su cita de {cita.especialidad} del "
+            f"{cita.inicio:%d/%m/%Y} a las {cita.inicio:%H:%M}. Ref. {cita_id}",
+        )
 
     def historial(self, telefono: str) -> list[dict]:
         citas = self._repo.historial_por_telefono(normalizar_telefono(telefono))
-        return [{"id": c.id, "profesional": c.profesional, "especialidad": c.especialidad, "inicio": c.inicio.isoformat(), "fin": c.fin.isoformat(), "estado": c.estado} for c in citas]
+        return [
+            {
+                "id": c.id,
+                "profesional": c.profesional,
+                "especialidad": c.especialidad,
+                "inicio": c.inicio.isoformat(),
+                "fin": c.fin.isoformat(),
+                "estado": c.estado,
+            }
+            for c in citas
+        ]
