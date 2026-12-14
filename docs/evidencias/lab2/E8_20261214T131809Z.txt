@@ -1,0 +1,34 @@
+== EVIDENCIA E8 · alumno=E004 · repo=Carlos-Belando/reservasalud · rama=fix/solapamiento-citas · commit=0c8f614 · hora=2026-12-14T13:18:09Z
+== QUÉ DEMUESTRA: Prueba y arreglo del bug de solapamiento de citas
+== ORDEN: bash -c git diff src/citas_api/servicio_citas.py && pytest -k test_no_solapa_citas_del_mismo_profesional -v
+
+diff --git a/src/citas_api/servicio_citas.py b/src/citas_api/servicio_citas.py
+index 9b81438..14fcfba 100644
+--- a/src/citas_api/servicio_citas.py
++++ b/src/citas_api/servicio_citas.py
+@@ -100,9 +100,9 @@ class ServicioCitas:
+                 ocupado = conn.execute(
+                     text(
+                         "SELECT count(*) FROM citas WHERE profesional_id = :p"
+-                        " AND inicio = :i AND estado = 'activa'"
++                        " AND inicio < :f AND fin > :i AND estado = 'activa'"
+                     ),
+-                    {"p": p.id, "i": inicio},
++                    {"p": p.id, "i": inicio, "f": fin},
+                 ).scalar()
+                 if ocupado == 0:
+                     elegido = p
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/cbelando/reservasalud/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/cbelando/reservasalud
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0, platformdirs-4.14.10, anyio-4.16.0
+collecting ... collected 19 items / 18 deselected / 1 selected
+
+tests/caracterizacion/test_citas_caracterizacion.py::test_no_solapa_citas_del_mismo_profesional PASSED [100%]
+
+======================= 1 passed, 18 deselected in 1.45s =======================
+
+== CÓDIGO DE SALIDA: 0

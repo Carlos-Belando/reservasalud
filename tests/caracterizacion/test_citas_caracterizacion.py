@@ -139,3 +139,19 @@ def test_historial_bloquea_inyeccion_sql(cliente):
     r = cliente.get("/pacientes/x'%20OR%20'1'='1/citas")
     assert r.status_code == 200
     assert r.json() == []
+
+
+def test_no_solapa_citas_del_mismo_profesional(cliente):
+    inicio1 = dia_laborable(hora=10, minuto=0)
+    inicio2 = dia_laborable(hora=10, minuto=15)
+
+    r1 = cliente.post("/citas", json=solicitud(inicio=inicio1.isoformat()))
+    r2 = cliente.post(
+        "/citas",
+        json=solicitud(paciente="Paciente Solapado", telefono="600444555", inicio=inicio2.isoformat()),
+    )
+
+    assert r1.status_code == 201
+    assert r2.status_code == 201
+    assert r1.json()["profesional"] == "Dr. Pablo Santos"
+    assert r2.json()["profesional"] == "Dra. Elena Vidal"

@@ -100,9 +100,9 @@ class ServicioCitas:
                 ocupado = conn.execute(
                     text(
                         "SELECT count(*) FROM citas WHERE profesional_id = :p"
-                        " AND inicio = :i AND estado = 'activa'"
+                        " AND inicio < :f AND fin > :i AND estado = 'activa'"
                     ),
-                    {"p": p.id, "i": inicio},
+                    {"p": p.id, "i": inicio, "f": fin},
                 ).scalar()
                 if ocupado == 0:
                     elegido = p
