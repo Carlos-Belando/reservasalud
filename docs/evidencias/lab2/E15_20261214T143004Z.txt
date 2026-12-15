@@ -1,0 +1,6 @@
+== EVIDENCIA E15 · alumno=E004 · repo=Carlos-Belando/reservasalud · rama=main · commit=a287e44 · hora=2026-12-14T14:30:04Z
+== QUÉ DEMUESTRA: Métricas finales de SonarQube Cloud en main tras refactorización y cierre
+== ORDEN: curl -s https://sonarcloud.io/api/measures/component?component=Carlos-Belando_reservasalud&metricKeys=ncloc,sqale_index,sqale_debt_ratio,sqale_rating,vulnerabilities,security_hotspots,duplicated_lines_density,coverage
+
+{"component":{"id":"AaJbebIF-Y7bsRJNBkZ_","key":"Carlos-Belando_reservasalud","name":"ReservaSalud","qualifier":"TRK","measures":[{"metric":"coverage","value":"97.3","bestValue":false},{"metric":"duplicated_lines_density","value":"0.0","bestValue":true},{"metric":"ncloc","value":"363"},{"metric":"vulnerabilities","value":"0","bestValue":true},{"metric":"sqale_debt_ratio","value":"0.0","bestValue":true},{"metric":"security_hotspots","value":"0","bestValue":true},{"metric":"sqale_index","value":"0","bestValue":true},{"metric":"sqale_rating","value":"1.0","bestValue":true}]}}
+== CÓDIGO DE SALIDA: 0
