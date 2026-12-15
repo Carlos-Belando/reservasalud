@@ -1,0 +1,53 @@
+== EVIDENCIA E14 · alumno=E004 · repo=Carlos-Belando/reservasalud · rama=main · commit=a287e44 · hora=2026-12-14T14:28:49Z
+== QUÉ DEMUESTRA: Quality gate G3: Dependabot activo y estado de alertas de seguridad
+== ORDEN: bash -c cat .github/dependabot.yml && gh api repos/Carlos-Belando/reservasalud/vulnerability-alerts --include 2>&1 || true
+
+# Dependabot para ReservaSalud: la misma configuración que en el Lab 1 (Parte I).
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # 0 = sin PR de mantenimiento rutinario; los de seguridad siguen llegando.
+    open-pull-requests-limit: 0
+    groups:
+      parches-de-seguridad:
+        applies-to: security-updates
+        patterns: ["*"]
+    commit-message:
+      prefix: "build"
+      include: "scope"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "ci"
+HTTP/2.0 204 No Content
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
+Content-Security-Policy: default-src 'none'
+Date: Mon, 14 Dec 2026 14:28:51 GMT
+Referrer-Policy: origin-when-cross-origin, strict-origin-when-cross-origin
+Server: github.com
+Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+Vary: Accept-Encoding, Accept, X-Requested-With
+X-Accepted-Oauth-Scopes: repo
+X-Content-Type-Options: nosniff
+X-Frame-Options: deny
+X-Github-Api-Version-Selected: 2022-11-28
+X-Github-Edge-Region: switzerlandnorth
+X-Github-Media-Type: github.v3; format=json
+X-Github-Request-Id: F0B0:386AE6:74B7D:BA994:6B1FFD23
+X-Oauth-Client-Id: 178c6fc778ccc68e1d6a
+X-Oauth-Scopes: gist, read:org, repo, workflow
+X-Ratelimit-Limit: 5000
+X-Ratelimit-Remaining: 4992
+X-Ratelimit-Reset: 1797260921
+X-Ratelimit-Resource: core
+X-Ratelimit-Used: 8
+X-Xss-Protection: 0
+
+
+== CÓDIGO DE SALIDA: 0

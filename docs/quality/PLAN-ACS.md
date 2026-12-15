@@ -1,4 +1,5 @@
 # Plan de ACS · ReservaSalud · v0.1
+| 1.0 | 2026-12-15 | E004 | Cierre de Lab 2: gates G0–G3 implantados en CI/pre-commit, refactorización hexagonal verificada y comparativa final de métricas (E15) |
 
 | Versión | Fecha | Autor | Cambios |
 | :--- | :--- | :--- | :--- |
@@ -84,13 +85,20 @@
 
 ## 12. Métricas e informes  ·  Lab 2 (línea base) y Lab 5
 
-Línea base medida sobre `main` (`commit 490adf2`, evidencias `E4` y `E5`):
-- **Tamaño (`ncloc`):** `628` líneas de código productivo.
-- **Deuda técnica (`sqale_index`):** `36 min` · **Ratio (`sqale_debt_ratio`):** `0.2 %` · **Rating:** `A` (`1.0`).
-- **Vulnerabilidades / Security Hotspots:** `9` vulnerabilidades abiertas (rating `E`) / `0` hotspots.
-- **Duplicación:** `0.0 %`.
-- **Complejidad ciclomática ($V(G)$):** `reservar` $= 13$, `cancelar` $= 5$, `crear_tablas` $= 3$, `historial` $= 2$ (suma en `servicio_citas.py` $= 23$).
-- **Hotspot principal:** `src/citas_api/servicio_citas.py` (`10` cambios $\times$ $V(G)=23$ $=$ puntuación `230`), con un bus factor crítico del `80 %` concentrado en una sola autora.
+## 12. Métricas e informes  ·  Lab 2 (línea base y cierre) y Lab 5
+
+Evolución de métricas de calidad sobre `main` entre la línea base (`commit 490adf2`, `E4`/`E5`) y el cierre del Lab 2 (`commit a287e44`, `E15`):
+
+| Métrica | Línea base (`E4`/`E5`) | Cierre Lab 2 (`E15`) | Umbral objetivo | Estado |
+| :--- | :---: | :---: | :---: | :---: |
+| **Tamaño productivo (`ncloc`)** | `628` | `363` | — | Reducido (-42 %) |
+| **Vulnerabilidades abiertas** | `9` (rating `E`) | `0` (rating `A`) | `0` | Cumplido |
+| **Security Hotspots** | `0` | `0` | `0` | Cumplido |
+| **Deuda técnica (`sqale_index`)** | `36 min` (`0.2 %`) | `0 min` (`0.0 %`) | $\le 5 \%$ | Cumplido |
+| **Líneas duplicadas** | `0.0 %` | `0.0 %` | $\le 3 \%$ | Cumplido |
+| **Cobertura de pruebas** | No medida en CI | `97.3 %` | $\ge 80 \%$ | Cumplido |
+| **Complejidad máx. $V(G)$** | `13` (`reservar`) | $\le 10$ en todos los módulos | $\le 10$ | Cumplido |
+| **Contratos hexagonales** | Monolito acoplado (`230`) | `2 kept, 0 broken` (`lint-imports`) | `0` violaciones | Cumplido |
 
 ## 13. Riesgos  ·  Lab 2
 

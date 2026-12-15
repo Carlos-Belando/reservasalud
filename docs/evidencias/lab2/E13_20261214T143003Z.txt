@@ -1,0 +1,7 @@
+== EVIDENCIA E13 · alumno=E004 · repo=Carlos-Belando/reservasalud · rama=main · commit=a287e44 · hora=2026-12-14T14:30:03Z
+== QUÉ DEMUESTRA: Pipeline de CI/CD (G1 y G2) en verde sobre main
+== ORDEN: bash -c gh run list --branch main --workflow calidad.yml --limit 1
+
+completed	success	ci: quality gates G0-G3, pre-commit, Semgrep, SonarQube y Dependabot …	Calidad	main	push	49309231854	1m34s	2026-12-14T14:28:19Z
+
+== CÓDIGO DE SALIDA: 0
